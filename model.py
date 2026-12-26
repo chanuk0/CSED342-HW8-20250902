@@ -144,10 +144,7 @@ def causal_lm_loss(logits, targets):
     scores = logits.reshape(-1, logits.shape[-1])
     correct_tokens = targets.reshape(-1)
     # BEGIN_YOUR_CODE: 2d
-    # Inputs: scores, correct_tokens (already aligned).
-    # Output: return the mean cross-entropy loss as a scalar tensor.
-    # You may use F.cross_entropy.
-    raise NotImplementedError("TODO 2d: next-token loss")
+    return F.cross_entropy(scores, correct_tokens)
     # END_YOUR_CODE: 2d
 
 
